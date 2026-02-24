@@ -1,0 +1,319 @@
+﻿@{
+    ViewBag.Title = "Home";
+}
+
+@*@Html.Partial("_Navbar")*@
+
+<!-- HERO SECTION -->
+<div class="hero-landing" id="hero">
+    <div class="hero-container row align-items-center">
+
+        <!-- TEXT CONTENT -->
+        <div class="hero-text col-12 col-lg-6 text-center text-lg-start mb-5 mb-lg-0">
+            <h1 class="app-title pb-3">AI Telemedicine Platform</h1>
+            <h3>Symptom-Based Intelligent Diagnosis</h3>
+            <p>
+                Get AI-powered health predictions with explainable insights.
+                Enter symptoms, receive confidence-based results,
+                and understand how each symptom influences your diagnosis.
+            </p>
+
+            <div class="hero-buttons d-flex justify-content-center justify-content-lg-start">
+                @if (Session["Role"] == null)
+                {
+                    <a href="@Url.Action("Login", "Account")" class="btn-primary-custom">
+                        Login
+                    </a>
+                    <a href="@Url.Action("Signup", "Account")" class="btn-outline-custom">
+                        Sign Up
+                    </a>
+                }
+                else
+                {
+                    <a href="@Url.Action("Index", "Account")" class="btn btn-primary-custom">
+                        Go to Dashboard
+                    </a>
+                }
+            </div>
+        </div>
+        <div class="hero-image col-12 col-lg-6 text-center">
+            <img src="https://miro.medium.com/1*gXJZasIxM4t0jE0QiMwL7g.jpeg"
+                 alt="Telemedicine AI"
+                 class="img-fluid hero-img">
+        </div>
+    </div>
+
+
+</div>
+
+<!-- POPULAR SERVICES -->
+<section class="services-section py-md-5" id="services">
+    <div class="container text-center">
+
+        <h2 class="services-title mb-3">Our Popular Services</h2>
+        <p class="services-subtitle mb-5">
+            AI-powered healthcare solutions designed for accuracy and speed.
+        </p>
+
+        <div class="row">
+
+            <div class="col-12 col-sm-6 col-lg-4 mb-4">
+                <div class="service-card">
+                    <i class="bi bi-heart-pulse service-icon"></i>
+                    <h5>AI Symptom Checker</h5>
+                    <p>Instant prediction based on entered symptoms.</p>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4 mb-4">
+                <div class="service-card">
+                    <i class="bi bi-clipboard-data service-icon"></i>
+                    <h5>Health Report Analysis</h5>
+                    <p>Smart interpretation of your medical data.</p>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4 mb-4">
+                <div class="service-card">
+                    <i class="bi bi-bar-chart service-icon"></i>
+                    <h5>Disease Probability Score</h5>
+                    <p>Confidence-based prediction with explanation.</p>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4 mb-4">
+                <div class="service-card">
+                    <i class="bi bi-shield-check service-icon"></i>
+                    <h5>Secure Records</h5>
+                    <p>Store and access diagnosis history securely.</p>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4 mb-4">
+                <div class="service-card">
+                    <i class="bi bi-people service-icon"></i>
+                    <h5>Doctor Consultation</h5>
+                    <p>Connect with healthcare professionals.</p>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4 mb-4">
+                <div class="service-card">
+                    <i class="bi bi-lightning-charge service-icon"></i>
+                    <h5>Instant Results</h5>
+                    <p>Fast AI-powered analysis without delays.</p>
+                </div>
+            </div>
+
+        </div>
+
+        @if (Session["Role"] == null)
+        {
+            <div class="mt-4">
+                <p class="login-note">
+                    Login to explore full AI health features.
+                </p>
+                <a href="#hero" class="explore-btn">
+                    Login Now
+                </a>
+            </div>
+        }
+
+    </div>
+</section>
+
+<!-- FEATURES SECTION -->
+<section class="features-section mt-5 py-4 mb-5" id="features">
+    <div class="container text-center">
+
+        <h2 class="section-title mb-4">Why Choose Our Platform?</h2>
+        <p class="section-subtitle mb-5">
+            Combining Artificial Intelligence with secure healthcare technology.
+        </p>
+
+        <div class="row">
+
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <i class="bi bi-robot feature-icon"></i>
+                    <h5>Smart AI Diagnosis</h5>
+                    <p>
+                        Enter your symptoms and receive accurate AI-based disease
+                        predictions with confidence scores.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <i class="bi bi-bar-chart-line feature-icon"></i>
+                    <h5>Explainable AI</h5>
+                    <p>
+                        Understand how each symptom contributes to your diagnosis
+                        using feature importance analysis.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <i class="bi bi-shield-check feature-icon"></i>
+                    <h5>Secure & Private</h5>
+                    <p>
+                        Built with ASP.NET MVC and SQL Server
+                        ensuring secure authentication and protected data.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <i class="bi bi-clipboard-pulse feature-icon"></i>
+                    <h5>Health Records</h5>
+                    <p>
+                        Store and review your previous diagnoses and health
+                        reports in one secure place.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <i class="bi bi-clock-history feature-icon"></i>
+                    <h5>Instant Results</h5>
+                    <p>
+                        Get immediate AI-driven insights without long waiting
+                        times or manual processing.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <i class="bi bi-people feature-icon"></i>
+                    <h5>Doctor Integration</h5>
+                    <p>
+                        Connect with healthcare professionals for further
+                        consultation based on AI recommendations.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works py-5 mt-md-5 mb-md-5" id="howItWorks">
+    <div class="container text-center">
+        <h2 class="section-title-2 mb-3">How It Works</h2>
+        <p class="section-subtitle mb-5">
+            Get instant AI-powered health insights in just a few easy steps.
+        </p>
+
+        <div class="row g-4">
+
+            <!-- Step 1 -->
+            <div class="col-sm-6 col-lg-3">
+                <div class="step-card">
+                    <div class="icon-wrapper">
+                        <i class="bi bi-person-plus"></i>
+                    </div>
+                    <div class="step-number">01</div>
+                    <h5>Create Account</h5>
+                    <p>
+                        Sign up or log in securely to access your personalized dashboard.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="col-sm-6 col-lg-3">
+                <div class="step-card">
+                    <div class="icon-wrapper">
+                        <i class="bi bi-chat-dots"></i>
+                    </div>
+                    <div class="step-number">02</div>
+                    <h5>Describe Symptoms</h5>
+                    <p>
+                        Enter or speak your symptoms using smart input.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="col-sm-6 col-lg-3">
+                <div class="step-card">
+                    <div class="icon-wrapper">
+                        <i class="bi bi-cpu"></i>
+                    </div>
+                    <div class="step-number">03</div>
+                    <h5>AI Health Analysis</h5>
+                    <p>
+                        Our AI model evaluates patterns using medical datasets.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="col-sm-6 col-lg-3">
+                <div class="step-card">
+                    <div class="icon-wrapper">
+                        <i class="bi bi-clipboard-check"></i>
+                    </div>
+                    <div class="step-number">04</div>
+                    <h5>View & Track Results</h5>
+                    <p>
+                        Receive predictions with confidence scores instantly.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- FOOTER -->
+<footer class="lux-footer" id="contact">
+    <div class="container">
+        <div class="d-flex justify-content-around flex-column flex-md-row">
+
+            <!-- Brand -->
+            <div class="d-flex flex-column align-items-start">
+                <div class="footer-brand-wrapper d-flex align-items-center">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2966/2966485.png"
+                         alt="Telemedicine Logo"
+                         class="footer-logo" />
+
+                    <span class="footer-brand-text">
+                        AI Telemedicine
+                    </span>
+                </div>
+
+                <p class="footer-desc">
+                    Intelligent healthcare powered by AI.
+                    Fast, explainable, and secure medical insights
+                    at your fingertips.
+                </p>
+            </div>
+
+            <!-- Contact -->
+            <div>
+                <h5 class="footer-title">Get In Touch</h5>
+                <p><i class="bi bi-geo-alt-fill me-2"></i> Kolkata, India</p>
+                <p><i class="bi bi-telephone-fill me-2"></i> +91 90000 00000</p>
+                <p><i class="bi bi-envelope-fill me-2"></i> support@aitelemed.com</p>
+
+                <div class="footer-social mt-3">
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+                    <a href="#"><i class="bi bi-linkedin"></i></a>
+                    <a href="#"><i class="bi bi-twitter-x"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom text-center mt-4">
+            © @DateTime.Now.Year AI Telemedicine — All Rights Reserved
+        </div>
+    </div>
+</footer>

@@ -1,0 +1,41 @@
+﻿@{
+    ViewBag.Title = "Login";
+}
+
+<div class="card-container">
+    <div class="auth-card">
+
+        <div class="auth-header">
+            <div class="auth-icon">
+                <i class="bi bi-person-circle"></i>
+            </div>
+            <h2>Welcome Back</h2>
+            <p>Login to access your AI Health Dashboard</p>
+        </div>
+
+        @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+        {
+            <div class="form-group">
+                <label>Email</label>
+                @Html.TextBox("Email", null, new { @class = "custom-input", placeholder = "Enter your email" })
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                @Html.Password("Password", null, new { @class = "custom-input", placeholder = "Enter your password" })
+            </div>
+
+            <button type="submit" class="auth-btn">
+                Login
+            </button>
+        }
+
+        <div class="auth-text">
+            Don’t have an account?
+            <a href="@Url.Action("Signup","Account")" class="auth-link">
+                Sign Up
+            </a>
+        </div>
+
+    </div>
+</div>

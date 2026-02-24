@@ -1,0 +1,105 @@
+﻿.dashboard-container {
+    /*    background: linear-gradient(135deg, #0B3C5D, #1D7874);*/
+    background: linear-gradient(135deg, #071E2F, #0B3C5D, #145DA0);
+    padding: 70px 50px;
+    min-height: 100vh;
+}
+
+.dashboard-header {
+    margin-bottom: 50px;
+}
+
+    .dashboard-header h2 {
+        font-size: 32px;
+        font-weight: 700;
+        color: #ffffff;
+        letter-spacing: 0.5px;
+        margin-bottom: 8px;
+    }
+
+    .dashboard-header p {
+        color: rgba(255,255,255,0.75);
+        font-size: 15px;
+        margin: 0;
+    }
+
+
+.dashboard-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 22px;
+    padding: 35px 30px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: all 0.4s ease;
+    height: 100%;
+    color: #ffffff;
+    overflow: hidden;
+    animation: fadeUp 0.8s ease forwards;
+    opacity: 0;
+}
+
+    .dashboard-card::before {
+        content: "";
+        position: absolute;
+        width: 140%;
+        height: 140%;
+        background: radial-gradient(circle at top right, rgba(255,255,255,0.15), transparent 60%);
+        top: -60%;
+        right: -60%;
+    }
+
+    .dashboard-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+    }
+
+.card-icon {
+    font-size: 38px;
+    margin-bottom: 20px;
+    background: #90E0EF;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.dashboard-card h5 {
+    font-weight: 600;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.dashboard-card p {
+    font-size: 14px;
+    opacity: 0.85;
+    margin-bottom: 25px;
+}
+
+.dashboard-btn {
+    display: inline-block;
+    padding: 10px 24px;
+    background: #0B3C5D;
+    color: #ffffff;
+    border-radius: 30px;
+    font-size: 13px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 25px rgba(0, 114, 255, 0.4);
+}
+
+    .dashboard-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(0, 114, 255, 0.6);
+    }
+@keyframes fadeUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
