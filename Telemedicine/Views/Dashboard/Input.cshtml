@@ -1,0 +1,243 @@
+﻿@{
+    ViewBag.Title = "Symptom Input";
+}
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f7fa;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .mic {
+            background: #28a745;
+            color: white;
+        }
+
+        .append {
+            background: #007bff;
+            color: white;
+        }
+
+        .stop {
+            background: #dc3545;
+            color: white;
+        }
+
+        .submit {
+            width: 100%;
+            background: #333;
+            color: white;
+        }
+
+        .listening {
+            color: red;
+            font-weight: bold;
+        }
+
+        .preview {
+            margin-top: 15px;
+            background: #f1f1f1;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .chips span {
+            display: inline-block;
+            background: #e0e0e0;
+            padding: 5px 10px;
+            border-radius: 20px;
+            margin: 5px;
+        }
+    </style>
+
+    <div class="container">
+        <h2>🩺 Symptom Input</h2>
+
+        <p>Speak symptoms like: <b>fever, cough, headache</b></p>
+
+        <!-- Language -->
+        <select id="langSelect">
+            <option value="en-IN">English</option>
+            <option value="hi-IN">Hindi</option>
+            <option value="bn-IN">Bengali</option>
+        </select>
+
+        <!-- Input -->
+        <input type="text" id="symptomInput" placeholder="Enter or speak symptoms..." />
+
+        <!-- Buttons -->
+        <button class="mic" onclick="startVoice(false)">🎤 Speak (Replace)</button>
+        <button class="append" onclick="startVoice(true)">➕ Add More</button>
+        <button class="stop" onclick="stopVoice()">⛔ Stop</button>
+
+        <div id="status" class="listening"></div>
+
+        <!-- Preview -->
+        <div id="preview" class="preview"></div>
+
+        <!-- Chips -->
+        <div id="chips" class="chips"></div>
+
+        <!-- Form -->
+        @using (Html.BeginForm("AnalyzeSymptoms", "Diagnosis", FormMethod.Post))
+        {
+            <input type="hidden" id="hiddenSymptoms" name="symptoms" />
+            <button type="submit" class="submit">Analyze</button>
+        }
+    </div>
+
+    <script>
+    let recognition;
+    let isListening = false;
+
+    // 🌍 Hindi + Bengali → English mapping
+    const symptomDictionary = {
+        // Hindi
+        "बुखार": "fever",
+        "खांसी": "cough",
+        "सिर दर्द": "headache",
+        "गले में दर्द": "sore throat",
+        "थकान": "fatigue",
+        "कमजोरी": "fatigue",
+
+        // Bengali
+        "জ্বর": "fever",
+        "কাশি": "cough",
+        "মাথা ব্যথা": "headache",
+        "গলা ব্যথা": "sore throat",
+        "দুর্বলতা": "fatigue"
+    };
+
+    function translateToEnglish(text) {
+        let result = text.toLowerCase();
+
+        for (let key in symptomDictionary) {
+            let regex = new RegExp(key, "gi");
+            result = result.replace(regex, symptomDictionary[key]);
+        }
+
+        return result;
+    }
+
+    function startVoice(isAppend) {
+        if (isListening) return;
+
+        recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+
+        recognition.lang = document.getElementById("langSelect").value;
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 3;
+
+        recognition.start();
+        isListening = true;
+
+        document.getElementById("status").innerText = "🎤 Listening...";
+
+        recognition.onresult = function (event) {
+            let results = event.results[0];
+            let text = results[0].transcript;
+
+            // Confidence handling
+            if (results[0].confidence < 0.6 && results[1]) {
+                text = results[1].transcript;
+            }
+
+            text = cleanText(text);
+
+            let input = document.getElementById("symptomInput");
+
+            if (isAppend && input.value) {
+                input.value += ", " + text;
+            } else {
+                input.value = text;
+            }
+
+            updateUI(text, results[0].confidence);
+
+            isListening = false;
+            document.getElementById("status").innerText = "";
+        };
+
+        recognition.onerror = function () {
+            alert("Voice input failed. Try again.");
+            isListening = false;
+            document.getElementById("status").innerText = "";
+        };
+    }
+
+    function stopVoice() {
+        if (recognition) {
+            recognition.stop();
+            isListening = false;
+            document.getElementById("status").innerText = "Stopped.";
+        }
+    }
+
+    function cleanText(text) {
+        text = text.toLowerCase();
+
+        // 🌍 Translate first
+        text = translateToEnglish(text);
+
+        // Remove filler words (EN + Hindi + Bengali mix)
+        text = text.replace(/i have|i am having|i feel|since yesterday|from yesterday|mujhe|mera|hai|amar|ami|ache/gi, "");
+
+        // Normalize separators
+        text = text.replace(/and|aur|ebong|with/gi, ",");
+
+        // Clean spacing
+        text = text.replace(/\s+/g, " ").trim();
+
+        return text;
+    }
+
+    function updateUI(text, confidence) {
+        document.getElementById("preview").innerHTML =
+            "<b>Detected:</b> " + text + "<br/>Confidence: " + confidence.toFixed(2);
+
+        let tokens = text.split(",");
+        let chipsDiv = document.getElementById("chips");
+        chipsDiv.innerHTML = "";
+
+        tokens.forEach(t => {
+            let span = document.createElement("span");
+            span.innerText = t.trim();
+            chipsDiv.appendChild(span);
+        });
+    }
+
+    // Before submit
+    document.querySelector("form").addEventListener("submit", function () {
+        let text = document.getElementById("symptomInput").value;
+        document.getElementById("hiddenSymptoms").value = text;
+    });
+    </script>
