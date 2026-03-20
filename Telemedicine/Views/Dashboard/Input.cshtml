@@ -1,119 +1,57 @@
 ﻿@{
     ViewBag.Title = "Symptom Input";
 }
-    <style>
-        body {
-            font-family: Arial;
-            background: #f5f7fa;
-            padding: 40px;
-        }
 
-        .container {
-            max-width: 500px;
-            margin: auto;
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-        }
 
-        h2 {
-            text-align: center;
-        }
+    <div class="symptom-page">
+        <div class="symptom-card">
+            <h2 class="symptom-card__title">🩺 Symptom Checker</h2>
+            <p class="symptom-card__subtitle">
+                Speak or type symptoms like <b>fever, cough, headache</b>
+            </p>
 
-        input, select {
-            width: 100%;
-            padding: 10px;
-            margin-top: 10px;
-            border-radius: 5px;
-            border: 1px solid #ccc;
-        }
+            <!-- Language -->
+            <div class="form-group">
+                <label class="form-label">Select Language</label>
+                <select id="langSelect" class="form-control">
+                    <option value="en-IN">English</option>
+                    <option value="hi-IN">Hindi</option>
+                    <option value="bn-IN">Bengali</option>
+                </select>
+            </div>
 
-        button {
-            padding: 10px 15px;
-            margin-top: 10px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
+            <!-- Input -->
+            <div class="form-group">
+                <label class="form-label">Your Symptoms</label>
+                <input type="text" id="symptomInput" class="form-control"
+                       placeholder="Enter or speak symptoms..." />
+            </div>
 
-        .mic {
-            background: #28a745;
-            color: white;
-        }
+            <!-- Buttons -->
+            <div class="voice-controls">
+                <button class="btn btn--mic" onclick="startVoice(false)">🎤 Speak</button>
+                <button class="btn btn--append" onclick="startVoice(true)">➕ Add</button>
+                <button class="btn btn--stop" onclick="stopVoice()">⛔ Stop</button>
+            </div>
 
-        .append {
-            background: #007bff;
-            color: white;
-        }
+            <!-- Status -->
+            <div id="status" class="status-text"></div>
 
-        .stop {
-            background: #dc3545;
-            color: white;
-        }
+            <!-- Preview -->
+            <div id="preview" class="symptom-preview"></div>
 
-        .submit {
-            width: 100%;
-            background: #333;
-            color: white;
-        }
+            <!-- Chips -->
+            <div id="chips" class="symptom-tags"></div>
 
-        .listening {
-            color: red;
-            font-weight: bold;
-        }
-
-        .preview {
-            margin-top: 15px;
-            background: #f1f1f1;
-            padding: 10px;
-            border-radius: 5px;
-        }
-
-        .chips span {
-            display: inline-block;
-            background: #e0e0e0;
-            padding: 5px 10px;
-            border-radius: 20px;
-            margin: 5px;
-        }
-    </style>
-
-    <div class="container">
-        <h2>🩺 Symptom Input</h2>
-
-        <p>Speak symptoms like: <b>fever, cough, headache</b></p>
-
-        <!-- Language -->
-        <select id="langSelect">
-            <option value="en-IN">English</option>
-            <option value="hi-IN">Hindi</option>
-            <option value="bn-IN">Bengali</option>
-        </select>
-
-        <!-- Input -->
-        <input type="text" id="symptomInput" placeholder="Enter or speak symptoms..." />
-
-        <!-- Buttons -->
-        <button class="mic" onclick="startVoice(false)">🎤 Speak (Replace)</button>
-        <button class="append" onclick="startVoice(true)">➕ Add More</button>
-        <button class="stop" onclick="stopVoice()">⛔ Stop</button>
-
-        <div id="status" class="listening"></div>
-
-        <!-- Preview -->
-        <div id="preview" class="preview"></div>
-
-        <!-- Chips -->
-        <div id="chips" class="chips"></div>
-
-        <!-- Form -->
-        @using (Html.BeginForm("AnalyzeSymptoms", "Diagnosis", FormMethod.Post))
-        {
-            <input type="hidden" id="hiddenSymptoms" name="symptoms" />
-            <button type="submit" class="submit">Analyze</button>
-        }
+            <!-- Form -->
+            @using (Html.BeginForm("AnalyzeSymptoms", "Diagnosis", FormMethod.Post))
+            {
+                <input type="hidden" id="hiddenSymptoms" name="symptoms" />
+                <button type="submit" class="btn btn--submit">Analyze Symptoms</button>
+            }
+        </div>
     </div>
+
 
     <script>
     let recognition;
